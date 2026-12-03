@@ -75,7 +75,7 @@ const SceneVote: React.FC = () => {
   const [px, py] = settled ? spots[4] : spots[(Math.floor(f / 6) * 5 + 2) % spots.length];
   return (
     <AbsoluteFill>
-      <GameVideo src={staticFile("clips/among-cafet.mp4")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      <GameVideo src={staticFile("clips/among-cafet.mp4")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(5px) saturate(1.1)", transform: "scale(1.1)" }} />
       <AbsoluteFill style={{ background: "rgba(12,10,34,0.25)" }} />
       <svg width="70" height="80" viewBox="0 0 24 28" style={{ position: "absolute", left: px, top: py, filter: "drop-shadow(0 4px 0 rgba(0,0,0,0.5))" }}>
         <path d="M3 2l17 11-8 1.5 4.5 9-3 1.5-4.5-9L3 21z" fill="#fff" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
@@ -158,31 +158,9 @@ const SceneImpostor: React.FC = () => {
 
 const SCENES = [SceneVote, SceneDefend, SceneTasks, SceneImpostor];
 
-const Ballot: React.FC<{ active: number; lf: number }> = ({ active, lf }) => (
-  <div style={{ position: "absolute", top: 1130, left: 130, right: 130, background: "#fff", borderRadius: 30, padding: "18px 22px", border: `4px solid ${INK}`, boxShadow: "0 16px 0 rgba(42,33,64,0.18)" }}>
-    {TYPES.map((t, i) => {
-      const on = i === active;
-      const done = i < active;
-      const check = on ? interpolate(lf, [40, 48], [0, 1], { ...clamp, easing: easeOut }) : done ? 1 : 0;
-      return (
-        <div key={i} style={{ display: "flex", alignItems: "center", gap: 18, padding: "10px 12px", borderRadius: 18, background: on ? `${COLS[i]}55` : "transparent", opacity: on || done ? 1 : 0.45 }}>
-          <Bean c={COLS[i]} size={46} />
-          <div style={{ flex: 1, fontFamily: FONT.body, fontWeight: 700, fontSize: 30, color: INK }}>{t.t}</div>
-          <div style={{ width: 52, height: 52, borderRadius: 14, border: `3px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", background: check ? "#7CE0A0" : "#fff" }}>
-            <svg width="30" height="30" viewBox="0 0 24 24" style={{ transform: `scale(${check})` }}>
-              <path d="M5 12.5l4.5 4.5L19 7.5" stroke={INK} strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-        </div>
-      );
-    })}
-  </div>
-);
-
 const Types: React.FC = () => {
   const f = useCurrentFrame();
   const i = Math.min(TYPES.length - 1, Math.floor(f / STEP));
-  const lf = f - i * STEP;
   const t = TYPES[i];
   const s = useSpring(i * STEP, 10);
   return (
@@ -192,15 +170,17 @@ const Types: React.FC = () => {
         <RiseWords text={t.t} start={i * STEP + 2} stagger={2} style={{ fontFamily: FONT.display, fontWeight: 800, fontSize: 48, color: INK, letterSpacing: -1.2, lineHeight: 1.08 }} />
         <RiseWords text={t.s} start={i * STEP + 10} stagger={2} style={{ fontFamily: FONT.serif, fontStyle: "italic", fontSize: 42, color: "#8A5CC9", marginTop: 6 }} />
       </div>
-      <div style={{ position: "absolute", top: 560, left: 140, width: 800, height: 480, borderRadius: 36, overflow: "hidden", border: `6px solid ${INK}`, boxShadow: `0 14px 0 ${COLS[i]}`, transform: `rotate(${(1 - s) * -4}deg) scale(${0.92 + 0.08 * s})` }}>
-        {SCENES.map((Scene, k) => (
-          <Sequence key={k} from={k * STEP} durationInFrames={STEP} layout="none">
-            <Scene />
-          </Sequence>
-        ))}
+      {/* scene full width, landscape, centred, square corners (scenes are drawn in an 800x480 space -> x1.35) */}
+      <div style={{ position: "absolute", top: 960 - 324, left: 0, width: 1080, height: 648, overflow: "hidden", opacity: s }}>
+        <div style={{ position: "absolute", left: 0, top: 0, width: 800, height: 480, transform: "scale(1.35)", transformOrigin: "0 0" }}>
+          {SCENES.map((Scene, k) => (
+            <Sequence key={k} from={k * STEP} durationInFrames={STEP} layout="none">
+              <Scene />
+            </Sequence>
+          ))}
+        </div>
       </div>
-      <Ballot active={i} lf={lf} />
-      <Meme key={`m${i}`} src={t.meme} at={i * STEP + 26} until={(i + 1) * STEP} x={i % 2 ? 300 : 780} y={1640} w={240} rotate={i % 2 ? -10 : 10} />
+      <Meme key={`m${i}`} src={t.meme} at={i * STEP + 26} until={(i + 1) * STEP} x={i % 2 ? 300 : 780} y={1480} w={240} rotate={i % 2 ? -10 : 10} />
     </AbsoluteFill>
   );
 };
