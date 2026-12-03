@@ -16,10 +16,10 @@ const INK = "#2A2140";
 const COLS = ["#FF8FB1", "#8FD3FF", "#B8F2A0", "#C9A7FF"];
 
 const TYPES = [
-  { t: "celle qui vote au hasard", s: "(et c'est souvent juste)", meme: "memes/chat-noir-chargement.jpg" },
-  { t: "celle qui se défend trop fort", s: "(elle était innocente en plus)", meme: "memes/chat-sourire-innocent.jpg" },
-  { t: "celle qui fait toutes ses tâches", s: "(pendant que les autres papotent)", meme: "memes/chat-noir-sourire.jpg" },
-  { t: "l'imposteuse qui rigole en voc", s: "(et qui se grille toute seule)", meme: "memes/chat-noir-regard.jpg" },
+  { t: "celle qui vote au hasard", s: "(et c'est souvent juste)", meme: "memes/meuf-yeux-ciel.jpg" },
+  { t: "celle qui se défend trop fort", s: "(elle était innocente en plus)", meme: "memes/meuf-haussement.jpg" },
+  { t: "celle qui fait toutes ses tâches", s: "(pendant que les autres papotent)", meme: "memes/meuf-fiere.jpg" },
+  { t: "l'imposteuse qui rigole en voc", s: "(et qui se grille toute seule)", meme: "memes/meuf-rire-cache.jpg" },
 ];
 
 const Bg: React.FC = () => {
