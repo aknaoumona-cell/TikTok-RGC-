@@ -191,7 +191,7 @@ export const Caption: React.FC<{ a: string; b?: string; start: number; top: numb
 };
 
 /** Final card: logo + 1-2 lines + "lien en commentaire 👇" pill. */
-export const EndCard: React.FC<{ big: string; small?: string; extra?: string }> = ({ big, small, extra }) => {
+export const EndCard: React.FC<{ big: string; small?: string; extra?: string; pill?: string }> = ({ big, small, extra, pill = "lien en commentaire" }) => {
   const f = useCurrentFrame();
   const s = useSpring(0, 10);
   const bow = useSpring(30, 14);
@@ -208,7 +208,7 @@ export const EndCard: React.FC<{ big: string; small?: string; extra?: string }> 
         />
       </div>
       <div style={{ position: "absolute", top: 790, width: "100%", textAlign: "center", padding: "0 50px" }}>
-        <RiseWords text={big} start={6} stagger={3} style={{ fontFamily: FONT.serif, fontStyle: "italic", fontSize: 128, lineHeight: 1.05 }} wordStyle={() => chromeStyle(f)} />
+        {big && <RiseWords text={big} start={6} stagger={3} style={{ fontFamily: FONT.serif, fontStyle: "italic", fontSize: 128, lineHeight: 1.05 }} wordStyle={() => chromeStyle(f)} />}
         {small && <RiseWords text={small} start={14} stagger={2} style={{ fontFamily: FONT.display, fontWeight: 700, fontSize: 54, color: "#fff", marginTop: 14, letterSpacing: -1 }} />}
         {extra && (
           <RiseWords
@@ -231,9 +231,9 @@ export const EndCard: React.FC<{ big: string; small?: string; extra?: string }> 
             gap: 14,
             fontFamily: FONT.display,
             fontWeight: 700,
-            fontSize: 44,
+            fontSize: pill.length > 22 ? 34 : 44,
             color: COLORS.night,
-            padding: "20px 42px",
+            padding: pill.length > 22 ? "18px 30px" : "20px 42px",
             borderRadius: 999,
             background: "linear-gradient(120deg, #FFFFFF, #E7D6FF 50%, #FBD9E4)",
             boxShadow: `0 0 ${24 + 30 * pulse}px rgba(231,214,255,0.8)`,
@@ -241,7 +241,7 @@ export const EndCard: React.FC<{ big: string; small?: string; extra?: string }> 
             opacity: interpolate(f, [30, 38], [0, 1], clamp),
           }}
         >
-          <Star size={30} color={COLORS.lilacDeep} /> lien en commentaire <Star size={30} color={COLORS.lilacDeep} />
+          <Star size={30} color={COLORS.lilacDeep} /> {pill} <Star size={30} color={COLORS.lilacDeep} />
         </div>
       </div>
     </AbsoluteFill>

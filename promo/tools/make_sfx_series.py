@@ -495,7 +495,7 @@ T.save(os.path.join(A, "sfx-edit-1.wav"))
 
 # ---------- edits « un passage par clip » (rythme COD qui boucle) ----------
 BASE = [40, 30, 24, 36, 24, 30, 36, 22, 28, 34, 22, 30, 49]
-for n in (13, 16):
+for n in (13, 14, 16):
     durs = [BASE[i % len(BASE)] for i in range(n)]
     T = Track(sum(durs) / 30 + 3.2)
     c = 0

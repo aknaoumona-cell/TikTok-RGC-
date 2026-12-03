@@ -10,7 +10,7 @@ import { FONT, Flash, clamp } from "../components";
 import { EndCard, Shell } from "../memes";
 
 type EShot = { src: string; dur: number; rate?: number; start?: number };
-type ECfg = { dir: string; game: string; end: string; shots: EShot[]; wide?: boolean };
+type ECfg = { dir: string; game: string; end: string; shots: EShot[]; wide?: boolean; pillOnly?: string };
 const RATES = [1, 1.4, 1.2, 0.7, 1.3, 1, 0.6, 1.4, 1, 0.75, 1.5, 1, 0.6];
 const DURS = [40, 30, 24, 36, 24, 30, 36, 22, 28, 34, 22, 30, 49];
 /** same rhythm as the validated COD edit */
@@ -37,7 +37,8 @@ const COD: ECfg = {
   ],
 };
 const VALO: ECfg = { dir: "e2", game: "VALORANT", end: "une team valo t'attend", shots: rhythm("e2", ["va-12", "va-02", "va-08", "va-05", "va-10", "va-01", "va-13", "va-09", "va-06", "va-11", "va-03", "va-07", "va-04"]) };
-const OW: ECfg = { dir: "e2", game: "OVERWATCH", end: "une team overwatch t'attend", shots: rhythm("e2", ["ow-03", "ow-09", "ow-01", "ow-07", "ow-13", "ow-02", "ow-10", "ow-14", "ow-05", "ow-15", "ow-06", "ow-12", "ow-04", "ow-16", "ow-08", "ow-11"]) };
+/** edit v2 : un nouveau passage de chaque clip du dossier, sans flou, fin = lien du serveur */
+const OW: ECfg = { dir: "e3", game: "OVERWATCH", end: "", pillOnly: "lien du serveur en commentaire", shots: rhythm("e3", ["ow-01", "ow-03", "ow-09", "ow-17", "ow-05", "ow-11", "ow-02", "ow-10", "ow-15", "ow-06", "ow-18", "ow-12", "ow-08", "ow-19"]) };
 /** un passage de chaque clip du dossier Drive du jeu (consigne) */
 const MR: ECfg = { dir: "e2", game: "MARVEL RIVALS", end: "une team rivals t'attend", wide: true, shots: rhythm("e2", ["mr-09", "mr-02", "mr-13", "mr-04", "mr-16", "mr-07", "mr-01", "mr-10", "mr-15", "mr-05", "mr-11", "mr-03", "mr-14", "mr-06", "mr-12", "mr-08"]) };
 
@@ -99,7 +100,7 @@ const makeEdit = (c: ECfg, sfx: string): React.FC => {
         <Intro game={c.game} />
       </Sequence>
       <Sequence from={end} durationInFrames={90}>
-        <EndCard big="viens jouer" small={c.end} />
+        {c.pillOnly ? <EndCard big="" pill={c.pillOnly} /> : <EndCard big="viens jouer" small={c.end} />}
       </Sequence>
       {cs.slice(1).map((x, i) => (
         <Flash key={x} at={x} strength={i % 3 === 2 ? 0.55 : 0.22} />
@@ -116,6 +117,6 @@ export const EditVideo = makeEdit(COD, "audio/sfx-edit.wav");
 export const EDIT_VALO_TOTAL = sum(VALO) + 90;
 export const EditValo = makeEdit(VALO, "audio/sfx-edit-13.wav");
 export const EDIT_OW_TOTAL = sum(OW) + 90;
-export const EditOw = makeEdit(OW, "audio/sfx-edit-16.wav");
+export const EditOw = makeEdit(OW, "audio/sfx-edit-14.wav");
 export const EDIT_MR_TOTAL = sum(MR) + 90;
 export const EditMr = makeEdit(MR, "audio/sfx-edit-16.wav");
