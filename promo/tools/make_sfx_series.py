@@ -528,3 +528,13 @@ for i in range(1, 5):
 T.place(shimmer(1.4, 1800), 420, 0.4)
 T.place(ding(), 430, 0.3)
 T.save(os.path.join(A, "sfx-poursi.wav"))
+
+# ---------- visite du serveur (578) ----------
+T = Track(19.5)
+T.place(shimmer(1.2, 2000), 2, 0.3)
+for t in (2.55, 5.25, 8.65, 10.55):
+    fr = round(t / 0.75 * 30)
+    T.place(whoosh(0.25), fr - 3, 0.3)
+    T.place(pop(1.05), fr + 4, 0.3)
+end_card(T, 488)
+T.save(os.path.join(A, "sfx-visite.wav"))
