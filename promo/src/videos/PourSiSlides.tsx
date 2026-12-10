@@ -70,7 +70,7 @@ const MemeSlide: React.FC<{ meme: string; a: string; b: string; w: number }> = (
 );
 
 export const PourSi1: React.FC = () => <PhotoSlide img="s1-nuit" a="pour toi si tu joues" b="souvent le soir" />;
-export const PourSi2: React.FC = () => <PhotoSlide img="s2-rose" a="peu importe sur quoi" b="PC, console, petits jeux" />;
+export const PourSi2: React.FC = () => <PhotoSlide img="s2-manettes" a="peu importe sur quoi" b="PC, console, petits jeux" />;
 export const PourSi3: React.FC = () => <MemeSlide meme="memes/meuf-tel-sourire.jpg" w={640} a="que t'aimes discuter," b="partager, rigoler" />;
 export const PourSi4: React.FC = () => <MemeSlide meme="memes/meufs-celebrent.jpg" w={700} a="et que tu cherches des filles" b="avec qui jouer" />;
-export const PourSi5: React.FC = () => <PhotoSlide img="s5-blanc" last a="une communauté discord" b="100% filles et bienveillante" />;
+export const PourSi5: React.FC = () => <PhotoSlide img="s5-lilas" last a="une communauté discord" b="100% filles et bienveillante" />;
