@@ -12,6 +12,7 @@ Attirer des **filles gameuses actives sur Discord** pour qu'elles rejoignent le 
 - Cible : jeunes femmes **18+** (le serveur est réservé aux majeures) — **ne jamais écrire « 18+ » ni parler d'âge dans les vidéos/descriptions** (sinon certaines mentent sur leur âge aux candidatures).
 - Parler comme elles : **langage Gen Z français naturel**, mature, drôle, complice (ex. « la vibe », « c'est carré », « en vrai », « jsp », « pov », « t'es laquelle », « on est d'accord que… », « le mood »). Pas de vocabulaire d'ado, pas de ton « pub » ni corporate.
 - Vocabulaire : **« team »** pour les équipes en jeu, **« communauté »** pour parler du serveur. Ne plus dire « squad ».
+- **Rester digne dans les pubs** : donner envie de venir, jamais supplier ni décrire la membre idéale de façon caricaturale (« si t'envoies des vocaux de 4 min… », « on vous supplie »). Ton posé, élégant, chaleureux.
 - **Éviter le générique** : des situations précises et vécues par les gameuses (le « dernière game » à 3h, le skin rose qui one-shot, mute en voc…) plutôt que des slogans vagues.
 
 ## Règles de contenu
