@@ -42,6 +42,9 @@ const OW: ECfg = { dir: "e3", game: "OVERWATCH", end: "", pillOnly: "lien du ser
 /** un passage de chaque clip du dossier Drive du jeu (consigne) */
 const MR: ECfg = { dir: "e2", game: "MARVEL RIVALS", end: "une team rivals t'attend", wide: true, shots: rhythm("e2", ["mr-09", "mr-02", "mr-13", "mr-04", "mr-16", "mr-07", "mr-01", "mr-10", "mr-15", "mr-05", "mr-11", "mr-03", "mr-14", "mr-06", "mr-12", "mr-08"]) };
 
+/** multi-jeux : un plan neuf par clip (jamais utilisé), SANS bruitages (demandé), fin = lien du serveur */
+const MULTI: ECfg = { dir: "mx", game: "UNE TEAM SUR CHAQUE JEU", end: "", pillOnly: "lien du serveur en commentaire", shots: rhythm("mx", ["15-ow01", "03-cod02", "13-mr01", "08-dbd02", "20-va03", "16-ow02", "01-cod01", "12-lol01", "18-ow03", "10-hea01", "04-cod02", "17-ow02", "07-dbd01", "19-ow03"]) };
+
 const sum = (c: ECfg) => c.shots.reduce((a, s) => a + s.dur, 0);
 const cuts = (c: ECfg) => c.shots.reduce<number[]>((acc, s, i) => [...acc, i ? acc[i - 1] + c.shots[i - 1].dur : 0], []);
 
@@ -79,14 +82,14 @@ const Intro: React.FC<{ game: string }> = ({ game }) => {
   const f = useCurrentFrame();
   const k = interpolate(f, [4, 14, 32, 40], [0, 1, 1, 0], clamp);
   return (
-    <div style={{ position: "absolute", top: 860, width: "100%", textAlign: "center", opacity: k, letterSpacing: interpolate(f, [0, 40], [18, 30]) }}>
+    <div style={{ position: "absolute", top: 860, width: "100%", textAlign: "center", opacity: k, letterSpacing: game.length > 14 ? interpolate(f, [0, 40], [4, 8]) : interpolate(f, [0, 40], [18, 30]) }}>
       <div style={{ fontFamily: FONT.mono, fontWeight: 700, fontSize: 34, color: "#fff", textShadow: "0 2px 16px rgba(0,0,0,0.9)" }}>{game}</div>
       <div style={{ fontFamily: FONT.elegant, fontStyle: "italic", fontWeight: 700, fontSize: 40, color: "#E7D6FF", letterSpacing: 2 }}>by rivals girls club</div>
     </div>
   );
 };
 
-const makeEdit = (c: ECfg, sfx: string): React.FC => {
+const makeEdit = (c: ECfg, sfx: string | null): React.FC => {
   const end = sum(c);
   const cs = cuts(c);
   const V: React.FC = () => (
@@ -106,7 +109,7 @@ const makeEdit = (c: ECfg, sfx: string): React.FC => {
         <Flash key={x} at={x} strength={i % 3 === 2 ? 0.55 : 0.22} />
       ))}
       <Flash at={end} strength={0.6} />
-      <SfxAudio src={staticFile(sfx)} />
+      {sfx && <SfxAudio src={staticFile(sfx)} />}
     </Shell>
   );
   return V;
@@ -120,3 +123,5 @@ export const EDIT_OW_TOTAL = sum(OW) + 90;
 export const EditOw = makeEdit(OW, "audio/sfx-edit-14.wav");
 export const EDIT_MR_TOTAL = sum(MR) + 90;
 export const EditMr = makeEdit(MR, "audio/sfx-edit-16.wav");
+export const EDIT_MULTI_TOTAL = sum(MULTI) + 90;
+export const EditMulti = makeEdit(MULTI, null);

@@ -28,7 +28,7 @@ import { JURY_TOTAL, JuryVideo } from "./videos/Jury";
 import { MOOD_TOTAL, MoodVideo } from "./videos/Mood";
 import { MYMOON_TOTAL, MyMoonVideo } from "./videos/MyMoon";
 import { HISTOIRE_TOTAL, HistoireVideo } from "./videos/Histoire";
-import { EDIT_MR_TOTAL, EDIT_OW_TOTAL, EDIT_TOTAL, EDIT_VALO_TOTAL, EditMr, EditOw, EditValo, EditVideo } from "./videos/Edit";
+import { EDIT_MR_TOTAL, EDIT_MULTI_TOTAL, EDIT_OW_TOTAL, EDIT_TOTAL, EDIT_VALO_TOTAL, EditMr, EditMulti, EditOw, EditValo, EditVideo } from "./videos/Edit";
 import { CAMP_TOTAL, CampVideo } from "./videos/Camp";
 import { GTA_TOTAL, GtaVideo } from "./videos/Gta";
 import { GtaSlide1, GtaSlide2, GtaSlide3 } from "./videos/GtaSlides";
@@ -41,6 +41,7 @@ const common = { fps: FPS, width: WIDTH, height: HEIGHT };
 
 // Every video is wrapped in the TikTok safe zone (see src/safe.tsx).
 const S = {
+  EditMulti: withSafeZone(EditMulti, { full: true }),
   VisiteVideo: withSafeZone(VisiteVideo, { full: true }),
   PourSiVideo: withSafeZone(PourSiVideo, { full: true }),
   RGCPromo: withSafeZone(RGCPromo),
@@ -113,6 +114,7 @@ export const Root: React.FC = () => (
     <Composition id="RGCPapote2" component={Papote2} durationInFrames={1} {...common} />
     <Composition id="RGCPapote3" component={Papote3} durationInFrames={1} {...common} />
     <Composition id="RGCPapote4" component={Papote4} durationInFrames={1} {...common} />
+    <Composition id="RGCEditMulti" component={S.EditMulti} durationInFrames={EDIT_MULTI_TOTAL} {...common} />
     <Composition id="RGCVisite" component={S.VisiteVideo} durationInFrames={VISITE_TOTAL} {...common} />
     <Composition id="RGCPourSiVideo" component={S.PourSiVideo} durationInFrames={POURSI_TOTAL} {...common} />
     <Composition id="RGCPourSi5Plain" component={PourSi5Plain} durationInFrames={1} {...common} />
