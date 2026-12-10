@@ -33,7 +33,7 @@ import { CAMP_TOTAL, CampVideo } from "./videos/Camp";
 import { GTA_TOTAL, GtaVideo } from "./videos/Gta";
 import { GtaSlide1, GtaSlide2, GtaSlide3 } from "./videos/GtaSlides";
 import { Papote1, Papote2, Papote3, Papote4 } from "./videos/PapoteSlides";
-import { PourSi1, PourSi2, PourSi3, PourSi4, PourSi5 } from "./videos/PourSiSlides";
+import { PourSi1, PourSi2, PourSi3, PourSi4, PourSi5, PourSi5Plain } from "./videos/PourSiSlides";
 import { POURSI_TOTAL, PourSiVideo } from "./videos/PourSiVideo";
 
 const common = { fps: FPS, width: WIDTH, height: HEIGHT };
@@ -112,6 +112,7 @@ export const Root: React.FC = () => (
     <Composition id="RGCPapote3" component={Papote3} durationInFrames={1} {...common} />
     <Composition id="RGCPapote4" component={Papote4} durationInFrames={1} {...common} />
     <Composition id="RGCPourSiVideo" component={S.PourSiVideo} durationInFrames={POURSI_TOTAL} {...common} />
+    <Composition id="RGCPourSi5Plain" component={PourSi5Plain} durationInFrames={1} {...common} />
     <Composition id="RGCPourSi1" component={PourSi1} durationInFrames={1} {...common} />
     <Composition id="RGCPourSi2" component={PourSi2} durationInFrames={1} {...common} />
     <Composition id="RGCPourSi3" component={PourSi3} durationInFrames={1} {...common} />

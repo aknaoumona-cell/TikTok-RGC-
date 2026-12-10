@@ -74,3 +74,25 @@ export const PourSi2: React.FC = () => <PhotoSlide img="s2-manettes" a="peu impo
 export const PourSi3: React.FC = () => <MemeSlide meme="memes/meuf-tel-sourire.jpg" w={640} a="que t'aimes discuter," b="partager, rigoler" />;
 export const PourSi4: React.FC = () => <MemeSlide meme="memes/meufs-celebrent.jpg" w={700} a="et que tu cherches des filles" b="avec qui jouer" />;
 export const PourSi5: React.FC = () => <PhotoSlide img="s5-lilas" last a="une communauté discord" b="100% filles et bienveillante" />;
+
+/** dernière slide sans photo : fond nacré lilas */
+export const PourSi5Plain: React.FC = () => (
+  <AbsoluteFill style={{ background: "linear-gradient(170deg, #F6F0FF 0%, #EADCFB 45%, #FBE6F0 100%)" }}>
+    <AbsoluteFill style={{ background: "radial-gradient(60% 35% at 50% 45%, rgba(255,255,255,0.9), transparent 70%)" }} />
+    <Sparkles count={22} seed="pm-last" />
+    <div style={{ position: "absolute", top: 150, width: "100%" }}>
+      <BoxLetters text="Rivals Girls Club" start={-100} size={30} />
+    </div>
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+      <Img src={staticFile("brand/logo-rgc.png")} style={{ width: 260, marginBottom: 26, filter: "drop-shadow(0 0 20px rgba(155,107,224,0.7))" }} />
+      <Text a="une communauté discord" b="100% filles et bienveillante" dark />
+      <div style={{ marginTop: 30 }}>
+        <Bow width={700} progress={1} />
+      </div>
+      <div style={{ marginTop: 40 }}>
+        <span style={{ fontFamily: FONT.display, fontWeight: 700, fontSize: 34, color: "#fff", padding: "18px 38px", borderRadius: 999, background: `linear-gradient(120deg, ${LILAC}, #C58BE8)`, boxShadow: "0 10px 30px rgba(155,107,224,0.45)" }}>lien du serveur en commentaire</span>
+      </div>
+    </AbsoluteFill>
+    <Handle dark />
+  </AbsoluteFill>
+);
