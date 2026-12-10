@@ -33,6 +33,7 @@ import { CAMP_TOTAL, CampVideo } from "./videos/Camp";
 import { GTA_TOTAL, GtaVideo } from "./videos/Gta";
 import { GtaSlide1, GtaSlide2, GtaSlide3 } from "./videos/GtaSlides";
 import { Papote1, Papote2, Papote3, Papote4 } from "./videos/PapoteSlides";
+import { PourSi1, PourSi2, PourSi3, PourSi4, PourSi5 } from "./videos/PourSiSlides";
 
 const common = { fps: FPS, width: WIDTH, height: HEIGHT };
 
@@ -108,6 +109,11 @@ export const Root: React.FC = () => (
     <Composition id="RGCPapote2" component={Papote2} durationInFrames={1} {...common} />
     <Composition id="RGCPapote3" component={Papote3} durationInFrames={1} {...common} />
     <Composition id="RGCPapote4" component={Papote4} durationInFrames={1} {...common} />
+    <Composition id="RGCPourSi1" component={PourSi1} durationInFrames={1} {...common} />
+    <Composition id="RGCPourSi2" component={PourSi2} durationInFrames={1} {...common} />
+    <Composition id="RGCPourSi3" component={PourSi3} durationInFrames={1} {...common} />
+    <Composition id="RGCPourSi4" component={PourSi4} durationInFrames={1} {...common} />
+    <Composition id="RGCPourSi5" component={PourSi5} durationInFrames={1} {...common} />
     <Composition id="RGCEditValo" component={S.EditValo} durationInFrames={EDIT_VALO_TOTAL} {...common} />
     <Composition id="RGCEditOw" component={S.EditOw} durationInFrames={EDIT_OW_TOTAL} {...common} />
     <Composition id="RGCEditMr" component={S.EditMr} durationInFrames={EDIT_MR_TOTAL} {...common} />
