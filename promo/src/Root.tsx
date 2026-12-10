@@ -34,11 +34,13 @@ import { GTA_TOTAL, GtaVideo } from "./videos/Gta";
 import { GtaSlide1, GtaSlide2, GtaSlide3 } from "./videos/GtaSlides";
 import { Papote1, Papote2, Papote3, Papote4 } from "./videos/PapoteSlides";
 import { PourSi1, PourSi2, PourSi3, PourSi4, PourSi5 } from "./videos/PourSiSlides";
+import { POURSI_TOTAL, PourSiVideo } from "./videos/PourSiVideo";
 
 const common = { fps: FPS, width: WIDTH, height: HEIGHT };
 
 // Every video is wrapped in the TikTok safe zone (see src/safe.tsx).
 const S = {
+  PourSiVideo: withSafeZone(PourSiVideo, { full: true }),
   RGCPromo: withSafeZone(RGCPromo),
   SoloVideo: withSafeZone(SoloVideo),
   TypesVideo: withSafeZone(TypesVideo),
@@ -109,6 +111,7 @@ export const Root: React.FC = () => (
     <Composition id="RGCPapote2" component={Papote2} durationInFrames={1} {...common} />
     <Composition id="RGCPapote3" component={Papote3} durationInFrames={1} {...common} />
     <Composition id="RGCPapote4" component={Papote4} durationInFrames={1} {...common} />
+    <Composition id="RGCPourSiVideo" component={S.PourSiVideo} durationInFrames={POURSI_TOTAL} {...common} />
     <Composition id="RGCPourSi1" component={PourSi1} durationInFrames={1} {...common} />
     <Composition id="RGCPourSi2" component={PourSi2} durationInFrames={1} {...common} />
     <Composition id="RGCPourSi3" component={PourSi3} durationInFrames={1} {...common} />

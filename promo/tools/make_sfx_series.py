@@ -518,3 +518,13 @@ T.place(pop(1.15), 225, 0.4)
 T.place(ding(), 315, 0.4)
 T.place(shimmer(1.0), 317, 0.3)
 T.save(os.path.join(A, "sfx-gta.wav"))
+
+# ---------- pour toi si (diaporama vidéo, 555) ----------
+T = Track(18.5)
+T.place(shimmer(1.2, 2000), 2, 0.3)
+for i in range(1, 5):
+    T.place(whoosh(0.3, up=False), i * 105 - 3, 0.35)
+    T.place(pop(1.0 + i * 0.05), i * 105 + 8, 0.25)
+T.place(shimmer(1.4, 1800), 420, 0.4)
+T.place(ding(), 430, 0.3)
+T.save(os.path.join(A, "sfx-poursi.wav"))
