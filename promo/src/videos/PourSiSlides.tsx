@@ -27,12 +27,12 @@ const Handle: React.FC<{ dark?: boolean; bottom?: number }> = ({ dark, bottom = 
 const PhotoSlide: React.FC<{ img: string; a: string; b: string; last?: boolean }> = ({ img, a, b, last }) => (
   <AbsoluteFill style={{ background: INK }}>
     <Img src={staticFile(`slides-poursi/${img}.jpg`)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(42,33,64,0.45) 0%, rgba(42,33,64,0.1) 25%, rgba(42,33,64,0.15) 45%, rgba(42,33,64,0.6) 75%, rgba(42,33,64,0.75) 100%)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(42,33,64,0.6) 0%, rgba(42,33,64,0.45) 30%, rgba(42,33,64,0.1) 55%, rgba(42,33,64,0.35) 100%)" }} />
     <Sparkles count={14} seed={`pp-${img}`} />
     <div style={{ position: "absolute", top: 150, width: "100%" }}>
       <BoxLetters text="Rivals Girls Club" start={-100} size={30} />
     </div>
-    <div style={{ position: "absolute", top: last ? 1080 : 1240, width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
+    <div style={{ position: "absolute", top: last ? 300 : 420, width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
       {last && <Img src={staticFile("brand/logo-rgc.png")} style={{ width: 170, marginBottom: 18, filter: "drop-shadow(0 0 16px rgba(183,139,240,0.95))" }} />}
       <Text a={a} b={b} />
       <div style={{ marginTop: 26 }}>
