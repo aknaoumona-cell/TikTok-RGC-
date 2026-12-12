@@ -37,7 +37,7 @@ import { PourSi1, PourSi2, PourSi3, PourSi4, PourSi5, PourSi5Plain } from "./vid
 import { POURSI_TOTAL, PourSiVideo } from "./videos/PourSiVideo";
 import { VISITE_TOTAL, VisiteVideo } from "./videos/Visite";
 import { SOUVENIRS_TOTAL, SouvenirStill, SouvenirsVideo } from "./videos/Souvenirs";
-import { Guide1, Guide2, Guide3, Guide4, Guide5 } from "./videos/GuideSlides";
+import { Guide0, Guide1, Guide2, Guide3, Guide4, Guide5 } from "./videos/GuideSlides";
 import { Banner16x9, Banner3x1 } from "./videos/Banner";
 
 const common = { fps: FPS, width: WIDTH, height: HEIGHT };
@@ -121,6 +121,7 @@ export const Root: React.FC = () => (
     <Composition id="RGCEditMulti" component={S.EditMulti} durationInFrames={EDIT_MULTI_TOTAL} {...common} />
     <Composition id="RGCSouvenirs" component={S.SouvenirsVideo} durationInFrames={SOUVENIRS_TOTAL} {...common} />
     <Composition id="RGCSouvenirStill" component={SouvenirStill} durationInFrames={1} defaultProps={{ i: 0 }} {...common} />
+    <Composition id="RGCGuide0" component={Guide0} durationInFrames={1} {...common} />
     <Composition id="RGCGuide1" component={Guide1} durationInFrames={1} {...common} />
     <Composition id="RGCGuide2" component={Guide2} durationInFrames={1} {...common} />
     <Composition id="RGCGuide3" component={Guide3} durationInFrames={1} {...common} />
