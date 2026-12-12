@@ -28,7 +28,7 @@ import { JURY_TOTAL, JuryVideo } from "./videos/Jury";
 import { MOOD_TOTAL, MoodVideo } from "./videos/Mood";
 import { MYMOON_TOTAL, MyMoonVideo } from "./videos/MyMoon";
 import { HISTOIRE_TOTAL, HistoireVideo } from "./videos/Histoire";
-import { EDIT_MR_TOTAL, EDIT_MULTI_TOTAL, EDIT_OW_TOTAL, EDIT_TOTAL, EDIT_VALO_TOTAL, EditMr, EditMulti, EditOw, EditValo, EditVideo } from "./videos/Edit";
+import { EDIT_MR_TOTAL, EDIT_MULTI_TOTAL, EDIT_OW3_TOTAL, EDIT_OW_TOTAL, EditOw3, EDIT_TOTAL, EDIT_VALO_TOTAL, EditMr, EditMulti, EditOw, EditValo, EditVideo } from "./videos/Edit";
 import { CAMP_TOTAL, CampVideo } from "./videos/Camp";
 import { GTA_TOTAL, GtaVideo } from "./videos/Gta";
 import { GtaSlide1, GtaSlide2, GtaSlide3 } from "./videos/GtaSlides";
@@ -78,6 +78,7 @@ const S = {
   GtaVideo: withSafeZone(GtaVideo, { full: true }),
   EditValo: withSafeZone(EditValo, { full: true }),
   EditOw: withSafeZone(EditOw, { full: true }),
+  EditOw3: withSafeZone(EditOw3, { full: true }),
   EditMr: withSafeZone(EditMr, { full: true }),
 };
 
@@ -139,6 +140,7 @@ export const Root: React.FC = () => (
     <Composition id="RGCPourSi5" component={PourSi5} durationInFrames={1} {...common} />
     <Composition id="RGCEditValo" component={S.EditValo} durationInFrames={EDIT_VALO_TOTAL} {...common} />
     <Composition id="RGCEditOw" component={S.EditOw} durationInFrames={EDIT_OW_TOTAL} {...common} />
+    <Composition id="RGCEditOw3" component={S.EditOw3} durationInFrames={EDIT_OW3_TOTAL} {...common} />
     <Composition id="RGCEditMr" component={S.EditMr} durationInFrames={EDIT_MR_TOTAL} {...common} />
   </>
 );

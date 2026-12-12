@@ -39,6 +39,8 @@ const COD: ECfg = {
 const VALO: ECfg = { dir: "e2", game: "VALORANT", end: "une team valo t'attend", shots: rhythm("e2", ["va-12", "va-02", "va-08", "va-05", "va-10", "va-01", "va-13", "va-09", "va-06", "va-11", "va-03", "va-07", "va-04"]) };
 /** edit v2 : un nouveau passage de chaque clip du dossier, sans flou, fin = lien du serveur */
 const OW: ECfg = { dir: "e3", game: "OVERWATCH", end: "", pillOnly: "lien du serveur en commentaire", shots: rhythm("e3", ["ow-01", "ow-03", "ow-09", "ow-17", "ow-05", "ow-11", "ow-02", "ow-10", "ow-15", "ow-06", "ow-18", "ow-12", "ow-08", "ow-19"]) };
+/** edit v3 « le meilleur » : 15 passages neufs (jamais utilisés), sans flou, sans pseudo Nelfy (OCR), fin = lien du serveur */
+const OW3: ECfg = { dir: "e4", game: "OVERWATCH", end: "", pillOnly: "lien du serveur en commentaire", shots: rhythm("e4", Array.from({ length: 15 }, (_, i) => `ow-${String(i + 1).padStart(2, "0")}`)) };
 /** un passage de chaque clip du dossier Drive du jeu (consigne) */
 const MR: ECfg = { dir: "e2", game: "MARVEL RIVALS", end: "une team rivals t'attend", wide: true, shots: rhythm("e2", ["mr-09", "mr-02", "mr-13", "mr-04", "mr-16", "mr-07", "mr-01", "mr-10", "mr-15", "mr-05", "mr-11", "mr-03", "mr-14", "mr-06", "mr-12", "mr-08"]) };
 
@@ -125,3 +127,5 @@ export const EDIT_MR_TOTAL = sum(MR) + 90;
 export const EditMr = makeEdit(MR, "audio/sfx-edit-16.wav");
 export const EDIT_MULTI_TOTAL = sum(MULTI) + 90;
 export const EditMulti = makeEdit(MULTI, null);
+export const EDIT_OW3_TOTAL = sum(OW3) + 90;
+export const EditOw3 = makeEdit(OW3, "audio/sfx-edit-15.wav");
