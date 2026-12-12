@@ -1,24 +1,34 @@
 /**
- * Bannière de profil TikTok. Vraie photo de setup lilas (Pinterest), typo sobre (Inter Tight), sans nom du serveur.
- * Spécification non officielle → 1500×500 (3:1) et 1600×900 (16:9). Texte en haut-centre, bas fondu vers le noir.
+ * Bannière de profil TikTok : fond violet nuit + halo lilas au centre (sans étoiles), texte
+ * « jouer, papoter, se retrouver » / « COMMUNAUTÉ GAMING 100% FILLES ». 3 polices au choix (font).
+ * Spécification non officielle → 1500×500 (3:1) et 1600×900 (16:9). Bas fondu vers le noir du profil.
  */
 import React from "react";
-import { AbsoluteFill, Img, staticFile } from "remotion";
-import "@fontsource/inter-tight/400.css";
-import "@fontsource/inter-tight/600.css";
+import { AbsoluteFill } from "remotion";
+import "@fontsource/inter-tight/500.css";
+import "@fontsource/fraunces/600-italic.css";
+import "@fontsource/playfair-display/600-italic.css";
+import "@fontsource/syne/700.css";
 
-export const Banner: React.FC<{ w: number; h: number; pos: string }> = ({ h, pos }) => {
+const FONTS: Record<string, { family: string; style: string; weight: number; size: number; spacing: number }> = {
+  fraunces: { family: "'Fraunces', serif", style: "italic", weight: 600, size: 72, spacing: -1 },
+  playfair: { family: "'Playfair Display', serif", style: "italic", weight: 600, size: 72, spacing: 0 },
+  syne: { family: "'Syne', sans-serif", style: "normal", weight: 700, size: 66, spacing: -1 },
+};
+
+export const Banner: React.FC<{ h: number; font: string }> = ({ h, font }) => {
   const u = h / 500;
+  const f = FONTS[font] ?? FONTS.fraunces;
   return (
-    <AbsoluteFill style={{ background: "#000" }}>
-      <Img src={staticFile("banner/setup-lilas.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, filter: "saturate(0.9) brightness(0.95)" }} />
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(20,12,34,0.55) 0%, rgba(20,12,34,0.1) 35%, rgba(0,0,0,0.1) 60%, #000 100%)" }} />
-      <div style={{ position: "absolute", top: h * 0.12, width: "100%", textAlign: "center", fontFamily: "'Inter Tight', sans-serif", color: "#fff", textShadow: "0 2px 12px rgba(0,0,0,0.45)" }}>
-        <div style={{ fontWeight: 600, fontSize: 52 * u, letterSpacing: -0.5 * u }}>un discord entre gameuses</div>
-        <div style={{ fontWeight: 400, fontSize: 24 * u, marginTop: 8 * u, color: "rgba(255,255,255,0.8)", letterSpacing: 1 * u }}>multi-jeux · safe place · bienveillance</div>
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, #2A1A4A 0%, #1E1433 45%, #0E0A16 80%, #000 100%)" }}>
+      <AbsoluteFill style={{ background: "radial-gradient(45% 55% at 50% 32%, rgba(155,107,224,0.5), transparent 70%)" }} />
+      <div style={{ position: "absolute", top: h * 0.2, width: "100%", textAlign: "center" }}>
+        <div style={{ fontFamily: f.family, fontStyle: f.style, fontWeight: f.weight, fontSize: f.size * u, letterSpacing: f.spacing * u, lineHeight: 1.1, color: "#F4ECFF", textShadow: "0 0 24px rgba(183,139,240,0.7)" }}>jouer, papoter, se retrouver</div>
+        <div style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 500, fontSize: 22 * u, letterSpacing: 7 * u, color: "rgba(244,236,255,0.75)", marginTop: 16 * u }}>COMMUNAUTÉ GAMING 100% FILLES</div>
       </div>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, transparent 62%, #000 100%)" }} />
     </AbsoluteFill>
   );
 };
-export const Banner3x1: React.FC = () => <Banner w={1500} h={500} pos="50% 28%" />;
-export const Banner16x9: React.FC = () => <Banner w={1600} h={900} pos="50% 35%" />;
+export const Banner3x1: React.FC<{ font?: string }> = ({ font = "fraunces" }) => <Banner h={500} font={font} />;
+export const Banner16x9: React.FC<{ font?: string }> = ({ font = "fraunces" }) => <Banner h={900} font={font} />;
