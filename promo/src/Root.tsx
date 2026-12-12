@@ -38,6 +38,7 @@ import { POURSI_TOTAL, PourSiVideo } from "./videos/PourSiVideo";
 import { VISITE_TOTAL, VisiteVideo } from "./videos/Visite";
 import { SOUVENIRS_TOTAL, SouvenirStill, SouvenirsVideo } from "./videos/Souvenirs";
 import { Guide1, Guide2, Guide3, Guide4, Guide5 } from "./videos/GuideSlides";
+import { Banner16x9, Banner3x1 } from "./videos/Banner";
 
 const common = { fps: FPS, width: WIDTH, height: HEIGHT };
 
@@ -125,6 +126,8 @@ export const Root: React.FC = () => (
     <Composition id="RGCGuide3" component={Guide3} durationInFrames={1} {...common} />
     <Composition id="RGCGuide4" component={Guide4} durationInFrames={1} {...common} />
     <Composition id="RGCGuide5" component={Guide5} durationInFrames={1} {...common} />
+    <Composition id="RGCBanner3x1" component={Banner3x1} durationInFrames={1} fps={FPS} width={1500} height={500} />
+    <Composition id="RGCBanner16x9" component={Banner16x9} durationInFrames={1} fps={FPS} width={1600} height={900} />
     <Composition id="RGCVisite" component={S.VisiteVideo} durationInFrames={VISITE_TOTAL} {...common} />
     <Composition id="RGCPourSiVideo" component={S.PourSiVideo} durationInFrames={POURSI_TOTAL} {...common} />
     <Composition id="RGCPourSi5Plain" component={PourSi5Plain} durationInFrames={1} {...common} />
