@@ -37,6 +37,7 @@ import { PourSi1, PourSi2, PourSi3, PourSi4, PourSi5, PourSi5Plain } from "./vid
 import { POURSI_TOTAL, PourSiVideo } from "./videos/PourSiVideo";
 import { VISITE_TOTAL, VisiteVideo } from "./videos/Visite";
 import { SOUVENIRS_TOTAL, SouvenirStill, SouvenirsVideo } from "./videos/Souvenirs";
+import { OW_TYPES_TOTAL, OwTypes } from "./videos/OwTypes";
 import { Guide0, Guide1, Guide2, Guide3, Guide4, Guide5 } from "./videos/GuideSlides";
 import { Banner16x9, Banner3x1 } from "./videos/Banner";
 
@@ -79,6 +80,7 @@ const S = {
   EditValo: withSafeZone(EditValo, { full: true }),
   EditOw: withSafeZone(EditOw, { full: true }),
   EditOw3: withSafeZone(EditOw3, { full: true }),
+  OwTypes: withSafeZone(OwTypes, { full: true }),
   EditMr: withSafeZone(EditMr, { full: true }),
 };
 
@@ -140,6 +142,7 @@ export const Root: React.FC = () => (
     <Composition id="RGCPourSi5" component={PourSi5} durationInFrames={1} {...common} />
     <Composition id="RGCEditValo" component={S.EditValo} durationInFrames={EDIT_VALO_TOTAL} {...common} />
     <Composition id="RGCEditOw" component={S.EditOw} durationInFrames={EDIT_OW_TOTAL} {...common} />
+    <Composition id="RGCOwTypes" component={S.OwTypes} durationInFrames={OW_TYPES_TOTAL} {...common} />
     <Composition id="RGCEditOw3" component={S.EditOw3} durationInFrames={EDIT_OW3_TOTAL} {...common} />
     <Composition id="RGCEditMr" component={S.EditMr} durationInFrames={EDIT_MR_TOTAL} {...common} />
   </>

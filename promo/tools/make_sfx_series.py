@@ -538,3 +538,13 @@ for t in (2.55, 5.25, 8.65, 10.55):
     T.place(pop(1.05), fr + 4, 0.3)
 end_card(T, 488)
 T.save(os.path.join(A, "sfx-visite.wav"))
+
+# ---------- Overwatch « t'es laquelle ? » (hook 90 + 5×100 + fin 90) ----------
+T = Track(680 / 30 + 0.5)
+for i in range(5):
+    c = 90 + i * 100
+    T.place(whoosh(0.3), c - 6, 0.4)
+    T.place(impact(), c, 0.3)
+    T.place(whoosh(0.18, up=False), c + 47, 0.25)
+end_card(T, 590)
+T.save(os.path.join(A, "sfx-owtypes.wav"))
