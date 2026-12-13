@@ -65,7 +65,7 @@ const S = {
   DimancheVideo: withSafeZone(DimancheVideo),
   VerifVideo: withSafeZone(VerifVideo),
   AstroVideo: withSafeZone(AstroVideo),
-  DisFaisVideo: withSafeZone(DisFaisVideo),
+  DisFaisVideo: withSafeZone(DisFaisVideo, { full: true }),
   AmongVideo: withSafeZone(AmongVideo, { full: true }),
   RoueVideo: withSafeZone(RoueVideo),
   CoeurVideo: withSafeZone(CoeurVideo),

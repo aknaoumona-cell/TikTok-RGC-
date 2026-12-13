@@ -2,18 +2,19 @@
  * Remake Overwatch (l'edit « qui veut nous rejoindre » n'a fait que ~200 vues) :
  * accroche lisible dès l'image 0 + format « t'es laquelle ? » (situations vécues → commentaires),
  * gameplay plein écran (son du jeu gardé), pas d'écran noir à la fin (on reste sur le gameplay).
- * Look : bandeaux biseautés blanc/lilas, typo Unbounded + Fraunces.
+ * Look : bandeaux biseautés blanc/lilas, police de base TikTok (TikTok Sans).
  */
 import React from "react";
 import { AbsoluteFill, Easing, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
-import "@fontsource/fraunces/600-italic.css";
+import "@fontsource/tiktok-sans/700.css";
+import "@fontsource/tiktok-sans/800.css";
 import { GameVideo, SfxAudio } from "../safe";
 import { FONT, Flash, clamp } from "../components";
 import { Shell } from "../memes";
 
 const LILAC = "#B98CFF";
 const INK = "#1E1630";
-const SERIF = "'Fraunces', serif";
+const TT = "'TikTok Sans', sans-serif";
 
 export const HOOK = 90;
 export const TYPE = 100;
@@ -62,8 +63,8 @@ const Band: React.FC<{ children: React.ReactNode; bg: string; color: string; del
   );
 };
 
-const display: React.CSSProperties = { fontFamily: FONT.display, fontWeight: 800, fontSize: 50, letterSpacing: -1, lineHeight: 1.15 };
-const serif: React.CSSProperties = { fontFamily: SERIF, fontStyle: "italic", fontWeight: 600, fontSize: 64, lineHeight: 1.1 };
+const display: React.CSSProperties = { fontFamily: TT, fontWeight: 700, fontSize: 50, lineHeight: 1.15 };
+const serif: React.CSSProperties = { fontFamily: TT, fontWeight: 800, fontSize: 60, lineHeight: 1.1 };
 
 const Caption: React.FC<{ t: (typeof TYPES)[number]; first?: boolean }> = ({ t, first }) => {
   const d = first ? 0 : 2; // accroche visible dès l'image 0
@@ -91,7 +92,7 @@ const Outro: React.FC = () => {
       <Band bg="#FFFFFF" color={INK} delay={0} font={{ ...display, fontSize: 46 }} from="l">et toi,</Band>
       <Band bg={LILAC} color="#fff" delay={4} font={{ ...serif, fontSize: 84 }} from="r">t'es laquelle ?</Band>
       <div style={{ display: "flex", justifyContent: "center", marginTop: 60, opacity: pill, transform: `translateY(${(1 - pill) * 20}px)` }}>
-        <span style={{ fontFamily: FONT.display, fontWeight: 700, fontSize: 32, color: INK, background: "#fff", padding: "16px 36px", borderRadius: 999, boxShadow: "0 10px 30px rgba(0,0,0,0.4)" }}>lien du serveur en commentaire</span>
+        <span style={{ fontFamily: TT, fontWeight: 700, fontSize: 32, color: INK, background: "#fff", padding: "16px 36px", borderRadius: 999, boxShadow: "0 10px 30px rgba(0,0,0,0.4)" }}>lien du serveur en commentaire</span>
       </div>
     </div>
   );
