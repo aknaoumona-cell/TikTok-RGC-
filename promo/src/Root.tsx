@@ -39,6 +39,7 @@ import { VISITE_TOTAL, VisiteVideo } from "./videos/Visite";
 import { SOUVENIRS_TOTAL, SouvenirStill, SouvenirsVideo } from "./videos/Souvenirs";
 import { OW_TYPES_TOTAL, OwTypes } from "./videos/OwTypes";
 import { TEAM_MIX_TOTAL, TeamMix } from "./videos/TeamMix";
+import { TEAM_MIX2_TOTAL, TeamMix2 } from "./videos/TeamMix2";
 import { Guide0, Guide1, Guide2, Guide3, Guide4, Guide5 } from "./videos/GuideSlides";
 import { Banner16x9, Banner3x1 } from "./videos/Banner";
 
@@ -83,6 +84,7 @@ const S = {
   EditOw3: withSafeZone(EditOw3, { full: true }),
   OwTypes: withSafeZone(OwTypes, { full: true }),
   TeamMix: withSafeZone(TeamMix, { full: true }),
+  TeamMix2: withSafeZone(TeamMix2, { full: true }),
   EditMr: withSafeZone(EditMr, { full: true }),
 };
 
@@ -144,6 +146,7 @@ export const Root: React.FC = () => (
     <Composition id="RGCPourSi5" component={PourSi5} durationInFrames={1} {...common} />
     <Composition id="RGCEditValo" component={S.EditValo} durationInFrames={EDIT_VALO_TOTAL} {...common} />
     <Composition id="RGCEditOw" component={S.EditOw} durationInFrames={EDIT_OW_TOTAL} {...common} />
+    <Composition id="RGCTeamMix2" component={S.TeamMix2} durationInFrames={TEAM_MIX2_TOTAL} {...common} />
     <Composition id="RGCTeamMix" component={S.TeamMix} durationInFrames={TEAM_MIX_TOTAL} {...common} />
     <Composition id="RGCOwTypes" component={S.OwTypes} durationInFrames={OW_TYPES_TOTAL} {...common} />
     <Composition id="RGCEditOw3" component={S.EditOw3} durationInFrames={EDIT_OW3_TOTAL} {...common} />
