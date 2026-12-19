@@ -1,7 +1,7 @@
 /**
  * Team multi-jeux v2 : plus de jeux (Marvel Rivals, Among Us, Valorant, Heartopia, COD, DBD, Overwatch),
- * clips différents (jamais utilisés, sans « Nelfy »). SANS bruitages et SANS phrases (elle ajoute sa phrase) :
- * seulement le logo + @rivalsgirlsclub et le nom du jeu sous chaque plan. Clips en paysage quasi entiers.
+ * clips différents (jamais utilisés, sans « Nelfy »). SANS bruitages, SANS aucun texte (elle ajoute sa phrase) :
+ * seulement le logo (sans @ ni filigrane). Clips en paysage quasi entiers.
  */
 import React from "react";
 import { AbsoluteFill, Easing, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
@@ -57,11 +57,10 @@ const GameTag: React.FC<{ game: string }> = ({ game }) => {
 };
 
 export const TeamMix2: React.FC = () => (
-  <Shell brand="center">
+  <Shell brand="logo">
     {SHOTS.map((s, i) => (
       <Sequence key={i} from={STARTS[i]} durationInFrames={s.dur}>
         <Shot i={i} dur={s.dur} last={i === SHOTS.length - 1} />
-        <GameTag game={s.game} />
       </Sequence>
     ))}
     {STARTS.slice(1).map((c) => (

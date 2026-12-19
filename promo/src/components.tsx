@@ -367,8 +367,17 @@ export const ClipFrame: React.FC<{
 };
 
 /* ---------- permanent branding: logo bug + drifting watermark ---------- */
-export const Branding: React.FC<{ ink?: "light" | "dark"; layout?: "corner" | "center" | "watermark" }> = ({ ink = "light", layout = "corner" }) => {
+export const Branding: React.FC<{ ink?: "light" | "dark"; layout?: "corner" | "center" | "watermark" | "logo" }> = ({ ink = "light", layout = "corner" }) => {
   const f = useCurrentFrame();
+  // "logo" : uniquement le logo centré en haut (pas de @, pas de filigrane) — demandé
+  if (layout === "logo")
+    return (
+      <AbsoluteFill style={{ pointerEvents: "none" }}>
+        <div style={{ position: "absolute", top: 110, width: "100%", display: "flex", justifyContent: "center" }}>
+          <Img src={staticFile("brand/logo-rgc.png")} style={{ width: 130, height: 130, filter: "drop-shadow(0 0 16px rgba(183,139,240,0.85))" }} />
+        </div>
+      </AbsoluteFill>
+    );
   const center = layout === "center" || layout === "watermark";
   // drifting watermark (hard to crop out). "center": stays on the vertical axis from frame 0, drifts up/down only.
   const x = center ? 540 : 540 + 230 * Math.sin(f / 97);
